@@ -80,20 +80,20 @@ Tema deste post: **validação e tratamento de erros**. As duas stacks validam c
 
 ```mermaid
 flowchart LR
-    Client([Cliente HTTP])
+    Client(["Cliente HTTP"])
 
     subgraph Web["Camada web"]
         direction TB
-        F[CorrelationIdFilter]
-        I[ApiKeyInterceptor<br/><i>POST/PUT/DELETE em /api/products</i>]
-        PC[ProductController<br/><i>@Valid · @Min/@Max</i>]
-        ADV[ApiExceptionHandler<br/><i>exceção → ProblemDetail</i>]
+        F["CorrelationIdFilter"]
+        I["ApiKeyInterceptor<br/><i>POST/PUT/DELETE em /api/products</i>"]
+        PC["ProductController<br/><i>@Valid · @Min/@Max</i>"]
+        ADV["ApiExceptionHandler<br/><i>exceção → ProblemDetail</i>"]
     end
 
-    PS[ProductService<br/><i>lança ProductNotFoundException</i>]
-    MR[MongoProductRepository<br/><i>DuplicateKeyException → DuplicateSkuException</i>]
-    DB[(MongoDB · lkd.products<br/>índice único sku_unique)]
-    IDX[SkuIndexInitializer<br/><i>startup</i>]
+    PS["ProductService<br/><i>lança ProductNotFoundException</i>"]
+    MR["MongoProductRepository<br/><i>DuplicateKeyException → DuplicateSkuException</i>"]
+    DB[("MongoDB · lkd.products<br/>índice único sku_unique")]
+    IDX["SkuIndexInitializer<br/><i>startup</i>"]
 
     Client --> F --> I --> PC --> PS --> MR --> DB
     IDX --> DB
