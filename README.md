@@ -492,7 +492,12 @@ máximo e os coletores no startup, e o CI confere.
 
 ### Resultados
 
-_(preenchido após a validação local)_
+| Rodada | req/s | p95 `get-ok` | p95 `invalid` | p95 `not-found` | p95 `duplicate` | p95 `malformed` |
+|---|---|---|---|---|---|---|
+| Fria (mediana usada no artigo) | 4.235 | 78,2 ms | 72,5 ms | 78,9 ms | 77,3 ms | 71,9 ms |
+| Quente | 21.127 | 3,5 ms | 2,1 ms | 3,5 ms | 2,9 ms | 2,2 ms |
+
+Medianas das rodadas 2 a 5 (5 rodadas, `down -v` entre elas; a quente é a segunda carga no mesmo container), 21/12/2026, Apple M5, Docker 29.9.3, k6 v2.4.0, 2 CPUs e 1 GB por app, Java 25.0.5 (G1) e Spring Boot 4.2.1.
 
 ---
 
