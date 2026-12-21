@@ -1,0 +1,16 @@
+# Só o pom.xml e o src/ interessam ao build
+target/
+.git/
+.gitignore
+.github/
+.idea/
+.vscode/
+*.iml
+*.md
+LICENSE
+perf/
+scripts/
+docker-compose.yml
+Dockerfile
+.dockerignore
+.DS_Store

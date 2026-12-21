@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: lkd-validacao-erros-6-java
+  # Spring Boot 4: as propriedades de conexão saíram de spring.data.mongodb.* e foram para spring.mongodb.*
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/lkd}
+  data:
+    mongodb:
+      # O índice único do SKU é criado pelo SkuIndexInitializer, com a mesma definição do app .NET, e não por @Indexed.
+      auto-index-creation: false
+  mvc:
+    # Erros do MVC em RFC 9457 (Content-Type application/problem+json). No .NET: AddProblemDetails().
+    # O Boot recua quando encontra um ResponseEntityExceptionHandler próprio (o nosso ApiExceptionHandler). A linha fica
+    # como declaração de intenção e rede de segurança: sem o handler, os erros do framework continuariam em ProblemDetail.
+    problemdetails:
+      enabled: true
+  jackson:
+    mapper:
+      # Ordem das propriedades = ordem de declaração do record (igual ao System.Text.Json). Só estética.
+      sort-properties-alphabetically: false
+
+# Swagger/OpenAPI (padrão da série): mesmas rotas do repo .NET, habilitado sempre.
+springdoc:
+  api-docs:
+    path: /openapi/v1.json
+  swagger-ui:
+    path: /swagger
+  # Sem isto as respostas aparecem como "*/*" no documento (os controllers não declaram "produces").
+  default-produces-media-type: application/json
+
+app:
+  # Chave exigida em POST/PUT/DELETE (header X-Api-Key). Sobrescreva com a env APP_API_KEY.
+  # Em branco, o app não sobe: ver AppProperties (@NotBlank + @Validated).
+  api-key: ${APP_API_KEY:lkd-demo-key}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+logging:
+  pattern:
+    # %X{correlationId} lê o MDC preenchido pelo CorrelationIdFilter
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %5p [%X{correlationId:--}] %-45.45logger{44} : %m%n"
+  level:
+    root: INFO
